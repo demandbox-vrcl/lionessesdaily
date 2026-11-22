@@ -37,11 +37,3 @@ export interface Category {
   faq: { question: string; answer: string }[];
   ogImage?: string;
 }
-
-export interface NewsItem {
-  title: string;
-  link: string;
-  source: string;
-  pubDate: string;
-  timestamp: number;
-}

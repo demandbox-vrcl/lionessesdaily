@@ -7,7 +7,7 @@ export function ComparisonCTA() {
       className="w-full"
       style={{ backgroundColor: "var(--color-crimson)" }}
     >
-      <div className="max-w-[1280px] mx-auto px-5 md:px-20 py-16 md:py-20 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-16 md:py-20 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div>
           <p
             className="t-label"

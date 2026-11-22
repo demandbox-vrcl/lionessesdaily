@@ -8,7 +8,7 @@ export function ReviewGrid() {
   }));
 
   return (
-    <section id="reviews" className="max-w-[1280px] mx-auto px-5 md:px-20 py-20 md:py-[120px]">
+    <section id="reviews" className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-20 md:py-[120px]">
       {/* Section header */}
       <div
         className="flex items-center justify-between pb-5 mb-12"

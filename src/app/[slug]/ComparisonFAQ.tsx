@@ -29,6 +29,8 @@ export function ComparisonFAQ({ faq }: ComparisonFAQProps) {
             <button
               onClick={() => setOpenIndex(openIndex === i ? null : i)}
               className="w-full flex items-center justify-between py-7 text-left"
+              aria-expanded={openIndex === i}
+              aria-controls={`comp-faq-${i}`}
             >
               <h3
                 className="font-display text-[26px] font-semibold pr-4"
@@ -39,14 +41,17 @@ export function ComparisonFAQ({ faq }: ComparisonFAQProps) {
               <span
                 className="font-display text-[28px] flex-shrink-0"
                 style={{ color: "var(--color-gold)" }}
+                aria-hidden="true"
               >
                 {openIndex === i ? "−" : "+"}
               </span>
             </button>
             <div
+              id={`comp-faq-${i}`}
+              role="region"
               className="overflow-hidden transition-all duration-250 ease-in-out"
               style={{
-                maxHeight: openIndex === i ? "500px" : "0",
+                maxHeight: openIndex === i ? "1000px" : "0",
               }}
             >
               <p

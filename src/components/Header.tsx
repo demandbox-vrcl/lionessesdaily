@@ -43,14 +43,8 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              className="t-label transition-colors duration-150"
+              className="t-label transition-colors duration-150 hover:!text-[var(--color-gold)]"
               style={{ color: "var(--color-cream)" }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "var(--color-gold)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "var(--color-cream)")
-              }
             >
               {link.label}
             </Link>
@@ -64,17 +58,11 @@ export function Header() {
           />
           <Link
             href="/quiz"
-            className="font-body text-[11px] font-semibold uppercase tracking-[0.12em] px-[22px] py-[10px] rounded-[2px] transition-colors duration-150"
+            className="font-body text-[11px] font-semibold uppercase tracking-[0.12em] px-[22px] py-[10px] rounded-[2px] transition-colors duration-150 hover:!bg-[var(--color-gold-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
             style={{
               backgroundColor: "var(--color-gold)",
               color: "var(--color-bg)",
             }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "var(--color-gold-light)")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = "var(--color-gold)")
-            }
           >
             START HERE →
           </Link>
@@ -100,30 +88,43 @@ export function Header() {
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="flex flex-col justify-center gap-[6px] w-6 h-6"
-          aria-label="Toggle menu"
+          className="relative flex flex-col justify-center items-center w-6 h-6"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
         >
           <span
-            className="block h-px w-full"
-            style={{ backgroundColor: "var(--color-cream)" }}
+            className="block h-px w-full absolute transition-all duration-300 ease-out"
+            style={{
+              backgroundColor: "var(--color-cream)",
+              transform: menuOpen ? "rotate(45deg)" : "translateY(-5px)",
+            }}
           />
           <span
-            className="block h-px w-full"
-            style={{ backgroundColor: "var(--color-cream)" }}
+            className="block h-px w-full absolute transition-all duration-300 ease-out"
+            style={{
+              backgroundColor: "var(--color-cream)",
+              opacity: menuOpen ? 0 : 1,
+            }}
           />
           <span
-            className="block h-px w-full"
-            style={{ backgroundColor: "var(--color-cream)" }}
+            className="block h-px w-full absolute transition-all duration-300 ease-out"
+            style={{
+              backgroundColor: "var(--color-cream)",
+              transform: menuOpen ? "rotate(-45deg)" : "translateY(5px)",
+            }}
           />
         </button>
       </div>
 
       {/* Mobile Dropdown */}
-      {menuOpen && (
-        <div
-          className="md:hidden px-5 pb-6"
-          style={{ backgroundColor: "var(--color-surface)" }}
-        >
+      <div
+        className="md:hidden overflow-hidden transition-all duration-300 ease-out"
+        style={{
+          maxHeight: menuOpen ? "400px" : "0",
+          backgroundColor: "var(--color-surface)",
+        }}
+      >
+        <div className="px-5 pb-6 pt-2">
           <nav className="flex flex-col gap-0">
             {navLinks.map((link) => (
               <Link
@@ -143,7 +144,7 @@ export function Header() {
           <Link
             href="/quiz"
             onClick={() => setMenuOpen(false)}
-            className="block text-center font-body text-[11px] font-semibold uppercase tracking-[0.12em] px-[22px] py-[12px] rounded-[2px] mt-4 transition-colors duration-150"
+            className="block text-center font-body text-[11px] font-semibold uppercase tracking-[0.12em] px-[22px] py-[12px] rounded-[2px] mt-4 transition-colors duration-150 hover:!bg-[var(--color-gold-light)]"
             style={{
               backgroundColor: "var(--color-gold)",
               color: "var(--color-bg)",
@@ -152,7 +153,7 @@ export function Header() {
             START HERE →
           </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

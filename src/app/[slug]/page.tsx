@@ -5,7 +5,9 @@ import { VerdictTable } from "@/components/comparison/VerdictTable";
 import { ProductCard } from "@/components/comparison/ProductCard";
 import { CriteriaSection } from "@/components/comparison/CriteriaSection";
 import { ComparisonTable } from "@/components/comparison/ComparisonTable";
-import { WinnerBadge } from "@/components/WinnerBadge";
+import { ShareButtons } from "@/components/ShareButtons";
+import { RelatedCategories } from "@/components/RelatedCategories";
+import { StickyBuyButton } from "@/components/StickyBuyButton";
 import { ComparisonFAQ } from "./ComparisonFAQ";
 
 export async function generateStaticParams() {
@@ -25,7 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: category.metaDescription,
       url: `https://lionessesdaily.com/${category.slug}`,
       type: "article" as const,
-      images: category.ogImage ? [{ url: category.ogImage }] : [],
     },
   };
 }
@@ -34,6 +35,9 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
+
+  const topProduct = category.products[0];
+  const pageUrl = `https://lionessesdaily.com/${category.slug}`;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -78,7 +82,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
 
-      <div className="max-w-[1280px] mx-auto px-5 md:px-20">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20">
         {/* Page header */}
         <section className="pt-12 md:pt-20 pb-10 md:pb-[60px]">
           <nav className="t-caption flex items-center gap-1.5 mb-6">
@@ -111,7 +115,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
             Tested and ranked — updated {category.lastUpdated}
           </p>
 
-          <div className="mt-4">
+          <div className="flex flex-wrap items-center gap-6 mt-4">
             <span
               className="t-label inline-block px-3 py-1 rounded-[2px]"
               style={{
@@ -121,6 +125,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
             >
               INDEPENDENT REVIEW
             </span>
+            <ShareButtons url={pageUrl} title={category.metaTitle} />
           </div>
         </section>
 
@@ -200,16 +205,21 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
         {/* FAQ */}
         <ComparisonFAQ faq={category.faq} />
 
-        {/* Affiliate disclosure */}
-        <section
-          className="py-10 mt-10"
-          style={{
-            backgroundColor: "var(--color-surface)",
-            borderTop: "1px solid var(--color-border)",
-          }}
-        >
+        {/* Related categories */}
+        <RelatedCategories currentSlug={category.slug} />
+      </div>
+
+      {/* Full-width affiliate disclosure */}
+      <section
+        className="w-full py-10"
+        style={{
+          backgroundColor: "var(--color-surface)",
+          borderTop: "1px solid var(--color-border)",
+        }}
+      >
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20">
           <p
-            className="font-body text-[13px] px-5 md:px-0"
+            className="font-body text-[13px]"
             style={{ color: "var(--color-muted)" }}
           >
             Affiliate Disclosure: Some links on this page are affiliate links.
@@ -217,8 +227,11 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
             at no additional cost to you. This does not influence our editorial
             judgment — all reviews are independently conducted and scored.
           </p>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Mobile sticky buy CTA for #1 product */}
+      <StickyBuyButton product={topProduct} categorySlug={category.slug} />
     </>
   );
 }

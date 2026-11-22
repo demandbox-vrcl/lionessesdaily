@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { ScoringCriterion } from "@/types";
 
 interface CriteriaSectionProps {
@@ -5,8 +8,26 @@ interface CriteriaSectionProps {
 }
 
 export function CriteriaSection({ criteria }: CriteriaSectionProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [animated, setAnimated] = useState(false);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setAnimated(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 md:py-[120px]">
+    <section className="py-20 md:py-[120px]" ref={ref}>
       <div
         className="pb-5 mb-12"
         style={{ borderBottom: "1px solid var(--color-border)" }}
@@ -35,15 +56,14 @@ export function CriteriaSection({ criteria }: CriteriaSectionProps) {
               </span>
             </div>
 
-            {/* Weight bar */}
             <div
               className="h-1 w-full mb-3 rounded-sm"
               style={{ backgroundColor: "var(--color-border)" }}
             >
               <div
-                className="h-1 rounded-sm transition-all duration-600 ease-out"
+                className="h-1 rounded-sm transition-all duration-[600ms] ease-out"
                 style={{
-                  width: `${(criterion.weight / 5) * 100}%`,
+                  width: animated ? `${(criterion.weight / 5) * 100}%` : "0%",
                   backgroundColor: "var(--color-gold)",
                 }}
               />

@@ -34,7 +34,7 @@ export function HomeFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="max-w-[1280px] mx-auto px-5 md:px-20 py-20 md:py-[120px]">
+    <section className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-20 md:py-[120px]">
       {/* Section header */}
       <div
         className="pb-5 mb-12"
@@ -54,6 +54,8 @@ export function HomeFAQ() {
             <button
               onClick={() => setOpenIndex(openIndex === i ? null : i)}
               className="w-full flex items-center justify-between py-7 text-left"
+              aria-expanded={openIndex === i}
+              aria-controls={`home-faq-${i}`}
             >
               <h3
                 className="font-display text-[26px] font-semibold pr-4"
@@ -64,14 +66,17 @@ export function HomeFAQ() {
               <span
                 className="font-display text-[28px] flex-shrink-0"
                 style={{ color: "var(--color-gold)" }}
+                aria-hidden="true"
               >
                 {openIndex === i ? "−" : "+"}
               </span>
             </button>
             <div
+              id={`home-faq-${i}`}
+              role="region"
               className="overflow-hidden transition-all duration-250 ease-in-out"
               style={{
-                maxHeight: openIndex === i ? "500px" : "0",
+                maxHeight: openIndex === i ? "1000px" : "0",
               }}
             >
               <p

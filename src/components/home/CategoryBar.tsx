@@ -18,7 +18,7 @@ export function CategoryBar() {
           <Link
             key={cat.slug}
             href={`/${cat.slug}`}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center px-6 transition-all duration-150 group"
+            className="flex-1 min-w-0 flex flex-col items-center justify-center px-6 transition-all duration-150 group hover:bg-[rgba(201,148,58,0.05)]"
             style={{
               borderRight:
                 i < display.length - 1

@@ -130,13 +130,26 @@ export function ProductCard({ product, categorySlug }: ProductCardProps) {
         <div className="md:w-[30%]">
           {/* Image placeholder */}
           <div
-            className="w-full"
+            className="relative w-full"
             style={{
               aspectRatio: "4/5",
               backgroundColor: "var(--color-surface)",
               border: "1px solid var(--color-border)",
             }}
-          />
+          >
+            <div
+              className="absolute top-3 left-3 w-8 h-8"
+              style={{
+                borderTop: "2px solid var(--color-gold)",
+                borderLeft: "2px solid var(--color-gold)",
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="t-caption" style={{ color: "var(--color-muted)" }}>
+                Product Image
+              </span>
+            </div>
+          </div>
 
           <p
             className="font-display text-[32px] mt-5"
@@ -154,19 +167,11 @@ export function ProductCard({ product, categorySlug }: ProductCardProps) {
               onClick={() => trackClick(product, categorySlug)}
               target="_blank"
               rel="nofollow sponsored"
-              className="block w-full text-center font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-4 transition-colors duration-150"
+              className="block w-full text-center font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-4 transition-colors duration-150 hover:!bg-[var(--color-gold-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
               style={{
                 backgroundColor: "var(--color-gold)",
                 color: "var(--color-bg)",
               }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.backgroundColor =
-                  "var(--color-gold-light)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.backgroundColor =
-                  "var(--color-gold)")
-              }
             >
               Buy Now →
             </a>
@@ -175,18 +180,10 @@ export function ProductCard({ product, categorySlug }: ProductCardProps) {
               href={product.productUrl}
               target="_blank"
               rel="nofollow"
-              className="block w-full text-center font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-4 transition-colors duration-150"
+              className="block w-full text-center font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-4 transition-colors duration-150 hover:!border-[var(--color-gold)] hover:!text-[var(--color-gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
               style={{
                 border: "1px solid var(--color-cream-dim)",
                 color: "var(--color-cream-dim)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "var(--color-gold)";
-                e.currentTarget.style.color = "var(--color-gold)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "var(--color-cream-dim)";
-                e.currentTarget.style.color = "var(--color-cream-dim)";
               }}
             >
               View Product →

@@ -39,6 +39,7 @@ export function VerdictTable({ products, categorySlug }: VerdictTableProps) {
           {products.map((product, i) => (
             <tr
               key={product.id}
+              className="transition-colors duration-150 hover:!bg-[var(--color-surface-2)]"
               style={{
                 backgroundColor:
                   i % 2 === 0

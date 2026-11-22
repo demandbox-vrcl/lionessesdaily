@@ -8,7 +8,7 @@ export function FeaturedReview() {
   const product = category.products[0];
 
   return (
-    <section className="max-w-[1280px] mx-auto px-5 md:px-20 py-20 md:py-[120px]">
+    <section className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-20 md:py-[120px]">
       {/* Section label */}
       <div
         className="pb-5 mb-[60px]"

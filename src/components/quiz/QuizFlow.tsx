@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { categories } from "@/data/categories";
 import { ScoreRing } from "@/components/ScoreRing";
+import { supabase } from "@/lib/supabase";
 
 interface QuizStep {
   question: string;
@@ -55,6 +56,8 @@ export function QuizFlow() {
   const [email, setEmail] = useState("");
   const [emailSubmitted, setEmailSubmitted] = useState(false);
   const [emailError, setEmailError] = useState("");
+  const [welcomeBack, setWelcomeBack] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const quizComplete = answers.length === steps.length;
   const showResults = quizComplete && emailSubmitted;
@@ -67,14 +70,29 @@ export function QuizFlow() {
     }
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes("@")) {
       setEmailError("Please enter a valid email.");
       return;
     }
-    setEmailSubmitted(true);
+    setSubmitting(true);
     setEmailError("");
+
+    if (supabase) {
+      const { error } = await supabase
+        .from("newsletter_subscribers")
+        .insert({ email, source: "quiz" });
+
+      if (error?.code === "23505") {
+        setWelcomeBack(true);
+      } else if (error) {
+        // Non-duplicate error — still unlock results
+      }
+    }
+
+    setSubmitting(false);
+    setEmailSubmitted(true);
   };
 
   const categoryIdx = goalToCategory[answers[0]] ?? 0;
@@ -122,18 +140,10 @@ export function QuizFlow() {
               <button
                 key={option}
                 onClick={() => handleSelect(option)}
-                className="w-full text-left px-6 py-5 font-body text-base transition-all duration-150"
+                className="w-full text-left px-6 py-5 font-body text-base transition-all duration-150 hover:!border-[var(--color-border-warm)] hover:!bg-[var(--color-surface)]"
                 style={{
                   border: "1px solid var(--color-border)",
                   color: "var(--color-cream)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--color-border-warm)";
-                  e.currentTarget.style.backgroundColor = "var(--color-surface)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--color-border)";
-                  e.currentTarget.style.backgroundColor = "transparent";
                 }}
               >
                 {option}
@@ -204,19 +214,14 @@ export function QuizFlow() {
               )}
               <button
                 type="submit"
-                className="w-full font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-6 transition-colors duration-150"
+                disabled={submitting}
+                className="w-full font-body text-xs font-semibold uppercase tracking-[0.1em] py-3.5 rounded-[2px] mt-6 transition-colors duration-150 disabled:opacity-60 hover:!bg-[var(--color-gold-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                 style={{
                   backgroundColor: "var(--color-gold)",
                   color: "var(--color-bg)",
                 }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.backgroundColor = "var(--color-gold-light)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.backgroundColor = "var(--color-gold)")
-                }
               >
-                Unlock My Results →
+                {submitting ? "Unlocking..." : "Unlock My Results →"}
               </button>
             </form>
           </div>
@@ -226,6 +231,14 @@ export function QuizFlow() {
       {/* Results */}
       {showResults && topProduct && (
         <div className="text-center">
+          {welcomeBack && (
+            <p
+              className="font-display text-2xl italic mb-6"
+              style={{ color: "var(--color-cream-dim)" }}
+            >
+              Welcome back.
+            </p>
+          )}
           <p className="t-label mb-3" style={{ color: "var(--color-gold)" }}>
             YOUR TOP PICK
           </p>

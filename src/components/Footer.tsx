@@ -17,7 +17,7 @@ export function Footer() {
         borderTop: "1px solid var(--color-border)",
       }}
     >
-      <div className="max-w-[1280px] mx-auto px-5 md:px-20 pt-20 pb-12">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 pt-20 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20">
           {/* Brand */}
           <div>
@@ -95,11 +95,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div
-          className="flex flex-col md:flex-row justify-between items-start md:items-center mt-15 pt-7 gap-4"
+          className="flex flex-col md:flex-row justify-between items-start md:items-center mt-16 pt-7 gap-4"
           style={{ borderTop: "1px solid var(--color-border)" }}
         >
           <p className="text-xs" style={{ color: "var(--color-muted)" }}>
-            © 2025 Lionesses Daily. All rights reserved.
+            © {new Date().getFullYear()} Lionesses Daily. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link

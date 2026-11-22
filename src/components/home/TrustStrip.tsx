@@ -15,27 +15,41 @@ export function TrustStrip() {
         borderBottom: "1px solid var(--color-border)",
       }}
     >
-      <div className="max-w-[1280px] mx-auto px-5 md:px-20 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-4">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-10">
+        <div className="hidden md:flex">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center justify-center px-6 md:px-12 py-4 md:py-0"
+              className="flex-1 flex flex-col items-center justify-center px-12"
               style={{
                 borderRight:
-                  i < stats.length - 1 && i !== 1
+                  i < stats.length - 1
                     ? "1px solid var(--color-border)"
-                    : i === 1
-                    ? "none"
                     : "none",
-                borderLeft:
-                  i === 2
-                    ? "none"
-                    : undefined,
               }}
             >
               <p
                 className="font-display text-[40px] font-bold leading-none"
+                style={{ color: "var(--color-gold)" }}
+              >
+                {stat.number}
+              </p>
+              <p className="t-label mt-1.5" style={{ color: "var(--color-muted)" }}>
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile: 2x2 grid */}
+        <div className="grid grid-cols-2 md:hidden gap-y-6">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col items-center justify-center px-4"
+            >
+              <p
+                className="font-display text-3xl font-bold leading-none"
                 style={{ color: "var(--color-gold)" }}
               >
                 {stat.number}

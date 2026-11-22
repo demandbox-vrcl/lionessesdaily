@@ -44,7 +44,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-5 md:px-20 py-20 md:py-0">
+      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-20 md:py-0">
         <div className="flex flex-col md:flex-row md:min-h-screen">
           {/* Left Column (62%) */}
           <div className="md:w-[62%] flex flex-col justify-center py-16 md:py-32">
@@ -81,30 +81,18 @@ export function Hero() {
               <div className="flex items-center gap-10 mt-12">
                 <Link
                   href="/#reviews"
-                  className="font-body text-xs font-semibold uppercase tracking-[0.1em] px-8 py-3.5 rounded-[2px] transition-colors duration-150"
+                  className="font-body text-xs font-semibold uppercase tracking-[0.1em] px-8 py-3.5 rounded-[2px] transition-colors duration-150 hover:!bg-[var(--color-gold-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                   style={{
                     backgroundColor: "var(--color-gold)",
                     color: "var(--color-bg)",
                   }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.backgroundColor = "var(--color-gold-light)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.backgroundColor = "var(--color-gold)")
-                  }
                 >
                   Browse Reviews →
                 </Link>
                 <Link
                   href="/methodology"
-                  className="font-body text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-150"
+                  className="font-body text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-150 hover:!text-[var(--color-gold)]"
                   style={{ color: "var(--color-cream-dim)" }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "var(--color-gold)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "var(--color-cream-dim)")
-                  }
                 >
                   How We Test →
                 </Link>
@@ -114,8 +102,8 @@ export function Hero() {
 
           {/* Right Column (38%) */}
           <div
-            className="md:w-[38%] flex flex-col justify-center md:pl-16 pb-16 md:pb-0"
-            style={{ borderLeft: "1px solid var(--color-border)" }}
+            className="md:w-[38%] flex flex-col justify-center md:pl-16 pb-16 md:pb-0 md:border-l"
+            style={{ borderColor: "var(--color-border)" }}
           >
             {stats.map((stat, i) => (
               <div

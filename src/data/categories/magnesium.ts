@@ -3,7 +3,7 @@ import type { Category } from "@/types";
 export const magnesium: Category = {
   slug: "best-magnesium-supplement",
   title: "Best Magnesium Supplements",
-  metaTitle: "Best Magnesium Supplements 2025 — Lionesses Daily",
+  metaTitle: "Best Magnesium Supplements 2026 — Lionesses Daily",
   metaDescription:
     "We tested 12 magnesium supplements. Here are the 6 that actually work.",
   intro:
@@ -11,7 +11,8 @@ export const magnesium: Category = {
   introExpanded:
     "We spent 8 weeks testing 12 magnesium supplements across five criteria: bioavailability, effective dosage, ingredient purity, value for money, and digestive tolerance. Each product was evaluated using published clinical research, third-party lab certificates, and structured user feedback from over 200 women. The results were clear — form matters more than dose, and most brands are cutting corners.",
   shortDescription: "Tested and ranked for absorption, dose, and value.",
-  lastUpdated: "March 2025",
+  lastUpdated: "March 2026",
+  ogImage: "/og/best-magnesium-supplement.jpg",
   products: [
     {
       id: "mag-001",
@@ -35,6 +36,27 @@ export const magnesium: Category = {
       summary: "The gold standard in magnesium supplementation.",
     },
     {
+      id: "mag-005",
+      name: "Magnesium Glycinate + D3 Bundle",
+      brand: "Pure Encapsulations",
+      brandUrl: "https://pureencapsulations.com",
+      isClient: true,
+      price: "$45",
+      priceNote: "per bundle (2 bottles)",
+      format: "Capsule",
+      score: 9.1,
+      rank: 2,
+      badge: "Bundle Pick",
+      pros: [
+        "Synergistic mag + D3 pairing",
+        "Hypoallergenic formulation",
+        "GMP certified facility",
+      ],
+      cons: ["Most expensive option", "Two separate bottles"],
+      productUrl: "https://pureencapsulations.com/magnesium-bundle",
+      summary: "Premium pairing for those who want the complete stack.",
+    },
+    {
       id: "mag-002",
       name: "Magnesium Bisglycinate",
       brand: "Natural Calm",
@@ -44,7 +66,7 @@ export const magnesium: Category = {
       priceNote: "per 60 capsules",
       format: "Capsule",
       score: 8.9,
-      rank: 2,
+      rank: 3,
       badge: "Best Value",
       pros: [
         "Excellent price-to-quality ratio",
@@ -65,7 +87,7 @@ export const magnesium: Category = {
       priceNote: "per 90 capsules",
       format: "Capsule",
       score: 8.7,
-      rank: 3,
+      rank: 4,
       badge: "Runner-Up",
       pros: [
         "Crosses blood-brain barrier",
@@ -86,7 +108,7 @@ export const magnesium: Category = {
       priceNote: "per 120 tablets",
       format: "Tablet",
       score: 8.1,
-      rank: 4,
+      rank: 5,
       badge: "Budget Pick",
       pros: [
         "Extremely affordable",
@@ -99,27 +121,6 @@ export const magnesium: Category = {
       ],
       productUrl: "https://nowfoods.com/magnesium-citrate",
       summary: "The budget workhorse — reliable and wallet-friendly.",
-    },
-    {
-      id: "mag-005",
-      name: "Magnesium Glycinate + D3 Bundle",
-      brand: "Pure Encapsulations",
-      brandUrl: "https://pureencapsulations.com",
-      isClient: true,
-      price: "$45",
-      priceNote: "per bundle (2 bottles)",
-      format: "Capsule",
-      score: 9.1,
-      rank: 5,
-      badge: "Bundle Pick",
-      pros: [
-        "Synergistic mag + D3 pairing",
-        "Hypoallergenic formulation",
-        "GMP certified facility",
-      ],
-      cons: ["Most expensive option", "Two separate bottles"],
-      productUrl: "https://pureencapsulations.com/magnesium-bundle",
-      summary: "Premium pairing for those who want the complete stack.",
     },
     {
       id: "mag-006",
@@ -151,15 +152,13 @@ export const magnesium: Category = {
       key: "absorption",
       label: "Bioavailability",
       weight: 5,
-      description:
-        "How well the body absorbs this form of magnesium",
+      description: "How well the body absorbs this form of magnesium",
     },
     {
       key: "dose",
       label: "Effective Dosage",
       weight: 4,
-      description:
-        "Does each serving contain a clinically relevant dose?",
+      description: "Does each serving contain a clinically relevant dose?",
     },
     {
       key: "purity",

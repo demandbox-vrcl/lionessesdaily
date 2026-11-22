@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="max-w-[1280px] mx-auto px-5 md:px-20 py-16 md:py-[120px]">
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-10 md:px-20 py-16 md:py-[120px]">
       <p className="t-label mb-8" style={{ color: "var(--color-gold)" }}>
         GET IN TOUCH
       </p>
