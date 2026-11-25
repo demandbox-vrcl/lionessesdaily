@@ -35,8 +35,7 @@ export default function TermsPage() {
           </h2>
           <p className="t-body">
             Some links on this site are affiliate links. When you purchase through these
-            links, we may earn a commission at no additional cost to you. Affiliate
-            relationships do not influence our editorial judgment, scores, or rankings.
+            links, we may earn a commission at no additional cost to you.
           </p>
         </section>
 

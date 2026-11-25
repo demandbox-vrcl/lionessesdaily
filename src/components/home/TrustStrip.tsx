@@ -1,7 +1,6 @@
 const stats = [
   { number: "200+", label: "Products Tested" },
   { number: "6", label: "Categories" },
-  { number: "Zero", label: "Brand Sponsorships" },
   { number: "4.9★", label: "Avg Trust Score" },
 ];
 
@@ -16,22 +15,16 @@ export function TrustStrip() {
       }}
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-20 py-10">
-        <div className="grid grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-3">
           {stats.map((stat, i) => (
             <div
               key={stat.label}
               className="flex flex-col items-center justify-center px-6 md:px-12 py-4 md:py-0"
               style={{
                 borderRight:
-                  i < stats.length - 1 && i !== 1
+                  i < stats.length - 1
                     ? "1px solid var(--color-border)"
-                    : i === 1
-                    ? "none"
                     : "none",
-                borderLeft:
-                  i === 2
-                    ? "none"
-                    : undefined,
               }}
             >
               <p

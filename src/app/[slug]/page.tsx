@@ -110,18 +110,6 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
           <p className="t-subhead mt-4">
             Tested and ranked — updated {category.lastUpdated}
           </p>
-
-          <div className="mt-4">
-            <span
-              className="t-label inline-block px-3 py-1 rounded-[2px]"
-              style={{
-                border: "1px solid var(--color-gold)",
-                color: "var(--color-gold)",
-              }}
-            >
-              INDEPENDENT REVIEW
-            </span>
-          </div>
         </section>
 
         {/* Quick verdict table */}
@@ -214,8 +202,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
           >
             Affiliate Disclosure: Some links on this page are affiliate links.
             If you make a purchase through these links, we may earn a commission
-            at no additional cost to you. This does not influence our editorial
-            judgment — all reviews are independently conducted and scored.
+            at no additional cost to you.
           </p>
         </section>
       </div>

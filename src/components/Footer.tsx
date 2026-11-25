@@ -42,7 +42,7 @@ export function Footer() {
               className="font-body text-sm mt-5 max-w-[220px]"
               style={{ color: "var(--color-muted)", lineHeight: 1.7 }}
             >
-              Independent supplement reviews for women who give a damn.
+              Supplement reviews for women who give a damn.
             </p>
           </div>
 
@@ -87,8 +87,6 @@ export function Footer() {
               }}
             >
               We may earn a commission on purchases made through our links.
-              All reviews are editorially independent. Views are entirely our
-              own.
             </p>
           </div>
         </div>
