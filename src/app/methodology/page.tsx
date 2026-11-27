@@ -92,23 +92,7 @@ export default function MethodologyPage() {
             className="t-headline mb-4"
             style={{ color: "var(--color-cream)" }}
           >
-            5. Independence
-          </h2>
-          <p className="t-body">
-            We never accept payment for reviews. Brands cannot influence scores
-            or rankings. Some products include affiliate links — if you
-            purchase through our link, we earn a commission at no cost to you.
-            This funds our independent testing and keeps the site free.
-            Affiliate partnerships never affect editorial judgment.
-          </p>
-        </section>
-
-        <section>
-          <h2
-            className="t-headline mb-4"
-            style={{ color: "var(--color-cream)" }}
-          >
-            6. Updates
+            5. Updates
           </h2>
           <p className="t-body">
             We re-evaluate every category quarterly. Rankings update when

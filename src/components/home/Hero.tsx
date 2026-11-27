@@ -50,7 +50,7 @@ export function Hero() {
           <div className="md:w-[62%] flex flex-col justify-center py-16 md:py-32">
             <FadeUp delay={0}>
               <p className="t-label" style={{ color: "var(--color-gold)", marginBottom: 40 }}>
-                INDEPENDENT SUPPLEMENT REVIEWS
+                SUPPLEMENT REVIEWS
               </p>
             </FadeUp>
 
@@ -73,7 +73,7 @@ export function Hero() {
               />
               <p className="t-subhead max-w-[400px]">
                 We test, research, and rank the supplements that actually matter.
-                No sponsorships. No fluff. Just the truth.
+                No fluff. Just the truth.
               </p>
             </FadeUp>
 
