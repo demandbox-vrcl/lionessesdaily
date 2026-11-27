@@ -92,7 +92,20 @@ export default function MethodologyPage() {
             className="t-headline mb-4"
             style={{ color: "var(--color-cream)" }}
           >
-            5. Updates
+            5. Affiliate links
+          </h2>
+          <p className="t-body">
+            Some products include affiliate links — if you
+            purchase through our link, we earn a commission at no cost to you.
+          </p>
+        </section>
+
+        <section>
+          <h2
+            className="t-headline mb-4"
+            style={{ color: "var(--color-cream)" }}
+          >
+            6. Updates
           </h2>
           <p className="t-body">
             We re-evaluate every category quarterly. Rankings update when

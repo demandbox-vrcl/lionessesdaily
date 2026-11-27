@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             We collect email addresses when voluntarily submitted through our quiz or
             newsletter signup. We also collect anonymous analytics data including pages
             visited, time on site, and referral sources. We use cookies for analytics
-            and to track product link clicks.
+            and to track affiliate link clicks.
           </p>
         </section>
 
@@ -43,10 +43,10 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="t-headline mb-4" style={{ color: "var(--color-cream)" }}>
-            Product Links
+            Affiliate Links
           </h2>
           <p className="t-body">
-            When you click a product link, we track the click anonymously to measure
+            When you click an affiliate link, we track the click anonymously to measure
             the effectiveness of our recommendations. The brand you visit may set their
             own cookies. We recommend reviewing the privacy policy of any site you visit
             through our links.

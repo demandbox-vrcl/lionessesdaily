@@ -31,6 +31,16 @@ export default function TermsPage() {
 
         <section>
           <h2 className="t-headline mb-4" style={{ color: "var(--color-cream)" }}>
+            Affiliate Relationships
+          </h2>
+          <p className="t-body">
+            Some links on this site are affiliate links. When you purchase through these
+            links, we may earn a commission at no additional cost to you.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="t-headline mb-4" style={{ color: "var(--color-cream)" }}>
             Intellectual Property
           </h2>
           <p className="t-body">

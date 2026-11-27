@@ -18,6 +18,11 @@ const faqs = [
     answer:
       "Our scores are weighted composites based on 4–5 criteria specific to each supplement category. We prioritize bioavailability, clinical dosing, and third-party testing — not taste or branding. Criteria weights are published transparently on each review page so you can see exactly how we calculate scores.",
   },
+  {
+    question: "How do affiliate links work on this site?",
+    answer:
+      "When you click a product link marked with an affiliate partnership, the brand knows you came from Lionesses Daily. If you purchase, we receive a small commission at no extra cost to you.",
+  },
 ];
 
 export function HomeFAQ() {

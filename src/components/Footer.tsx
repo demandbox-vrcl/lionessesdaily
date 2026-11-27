@@ -18,7 +18,7 @@ export function Footer() {
       }}
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-20 pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20">
           {/* Brand */}
           <div>
             <Link href="/" className="flex flex-col leading-none">
@@ -71,6 +71,24 @@ export function Footer() {
             </nav>
           </div>
 
+          {/* Disclosure */}
+          <div>
+            <p
+              className="t-label mb-5"
+              style={{ color: "var(--color-muted)" }}
+            >
+              Disclosure
+            </p>
+            <p
+              className="font-body text-[13px]"
+              style={{
+                color: "var(--color-muted)",
+                lineHeight: 1.85,
+              }}
+            >
+              We may earn a commission on purchases made through our links.
+            </p>
+          </div>
         </div>
 
         {/* Bottom bar */}

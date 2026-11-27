@@ -21,7 +21,10 @@ export function TrustStrip() {
               key={stat.label}
               className="flex flex-col items-center justify-center px-2 md:px-12 py-4 md:py-0"
               style={{
-                borderRight: i < stats.length - 1 ? "1px solid var(--color-border)" : "none",
+                borderRight:
+                  i < stats.length - 1
+                    ? "1px solid var(--color-border)"
+                    : "none",
               }}
             >
               <p
