@@ -7,6 +7,10 @@ import { ComparisonCTA } from "@/components/home/ComparisonCTA";
 import { NewsFeed } from "@/components/home/NewsFeed";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 
+export const metadata = {
+  alternates: { canonical: "https://www.lionessesdaily.com/" },
+};
+
 export default function Home() {
   return (
     <>
