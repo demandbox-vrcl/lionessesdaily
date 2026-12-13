@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lionessesdaily.com/sitemap.xml
+Sitemap: https://www.lionessesdaily.com/sitemap.xml

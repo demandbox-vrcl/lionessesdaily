@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.lionessesdaily.com/methodology" },
   title: "Our Methodology — Lionesses Daily",
   description:
     "How we test, score, and rank supplements. Full transparency on our review process.",

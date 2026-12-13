@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: category.metaTitle,
     description: category.metaDescription,
-    alternates: { canonical: `https://lionessesdaily.com/${category.slug}` },
+    alternates: { canonical: `https://www.lionessesdaily.com/${category.slug}` },
     openGraph: {
       title: category.metaTitle,
       description: category.metaDescription,
-      url: `https://lionessesdaily.com/${category.slug}`,
+      url: `https://www.lionessesdaily.com/${category.slug}`,
       type: "article" as const,
       images: category.ogImage ? [{ url: category.ogImage }] : [],
     },
